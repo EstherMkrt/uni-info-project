@@ -1,0 +1,1 @@
+g++ CMakeFiles/go.dir/src/main.cpp.o CMakeFiles/go.dir/src/fun.cpp.o -o go 
