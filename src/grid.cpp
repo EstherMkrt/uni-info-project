@@ -1,18 +1,21 @@
-# ifndef GRID_H
-# define GRID_H
-class Grid2d
-{
-private :
-int nx ; // Nombre de points par direction
-double dx ; // Pas d ’ espace
-double dt ; // Pas de temps
-double * data ; // Stockage des valeurs
-int ref_count ; // Compteur de references
-public :
 // Constructeur principal
-Grid2d ( double L , int nx ) ;
+Grid2d ( double L , int nx ) {
+  dx=L/nx;
+  dt=h*h/8;
+  data=new double[nx*nx]
+  ref_count=nex int(1)
+}
+
 // Constructeur par copie
-Grid2d ( const Grid2d & other ) ;
+Grid2d ( const Grid2d & other ) {
+      nx = other.nx;
+      dx = other.dx;
+    dt = other.dt;
+   data = new double[nx * nx];
+    std::copy(other.data, other.data + nx * nx, data);
+    ref_count = new int(1);
+}
+}
 // Destructeur
 ~ Grid2d () ;
 // accesseur dt
@@ -31,5 +34,3 @@ void plot () const ;
 void step ( const Grid2d & unow ) ;
 // fonction amie pour échanger deux grilles
 friend void swap ( Grid2d &a , Grid2d & b ) ;
-};
-# endi
