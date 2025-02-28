@@ -24,9 +24,8 @@ Grid2d ( const Grid2d & other ) {
 }
 // accesseur dt
 double get_dt () const { return dt ; }
+
 // Accesseur operateur ()
-
-
 double & operator () ( int i , int j ) {
   return data[i+j*nx];
 }
