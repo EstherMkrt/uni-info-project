@@ -15,14 +15,26 @@ Grid2d ( const Grid2d & other ) {
     std::copy(other.data, other.data + nx * nx, data);
     ref_count = new int(1);
 }
-}
+
 // Destructeur
-~ Grid2d () ;
+~ Grid2d () {
+  if(--(*ref_count)==0){
+    delete ref_count;
+  }
+}
 // accesseur dt
 double get_dt () const { return dt ; }
 // Accesseur operateur ()
-double & operator () ( int i , int j ) ;
-const double & operator () ( int i , int j ) const ;
+
+
+double & operator () ( int i , int j ) {
+  return data[i+j*nx];
+}
+
+
+const double & operator () ( int i , int j ) const {
+  return data[i+j*nx];
+}
 // condition initiale (1 sur un cercle de rayon r centré en ( x0
 , y0 ) )
 void init ( double x0 , double y0 , double r ) ;
